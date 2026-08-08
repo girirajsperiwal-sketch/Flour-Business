@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lean Flour &amp; Millet Entrepreneur — 2026 Mumbai → Dubai Playbook</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/600.css">
+<style>
+:root{
+  --paper:#F6F0E1; --paper2:#EFE6CF; --card:#FBF7EC; --card2:#F3ECD9;
+  --ink:#1B180F; --ink2:#5A5240; --line:#D9CDA9; --line2:#C9BC97;
+  --gold:#C6922E; --gold2:#8F6716; --goldsoft:#E9D9AE;
+  --green:#1E4B36; --green2:#0F2E21; --green3:#173B2B;
+  --terra:#B4502A; --amber:#C97F1B;
+  --cream:#EFE4C4; --cream2:#E4D6AE;
+  --disp:'Fraunces Variable',Georgia,'Times New Roman',serif;
+  --body:'Archivo Variable',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body); background:var(--paper); color:var(--ink);
+  background-image:repeating-linear-gradient(0deg,transparent 0 34px,rgba(27,24,15,.045) 34px 35px);
+  font-size:16px; line-height:1.65; overflow-x:hidden;
+}
+::selection{background:var(--gold); color:var(--green2)}
+img{display:block; max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp); font-weight:560; letter-spacing:-.01em}
+.mono{font-family:var(--mono)}
+
+/* ---------- noise overlay ---------- */
+.grain{position:fixed; inset:0; z-index:120; pointer-events:none; opacity:.055; mix-blend-mode:multiply;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="260" height="260" filter="url(%23n)"/></svg>');}
+/* ---------- progress ---------- */
+#progressBar{position:fixed; top:0; left:0; height:3px; width:0; background:linear-gradient(90deg,var(--gold2),var(--gold)); z-index:130}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--green2); color:var(--cream); overflow:hidden; border-bottom:1px solid var(--green); position:relative; z-index:5}
+.ticker-track{display:flex; width:max-content; animation:tick 46s linear infinite; padding:9px 0}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{font:500 10.5px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; padding:0 18px; white-space:nowrap}
+.ticker-track span.sep{color:var(--gold); padding:0}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- rail nav ---------- */
+.rail{position:fixed; left:20px; top:50%; transform:translateY(-50%); z-index:60; display:flex; flex-direction:column; gap:11px}
+.rail a{display:flex; align-items:center; gap:9px; text-decoration:none; color:var(--ink2); font:500 9.5px/1 var(--mono); letter-spacing:.14em}
+.rail a .dot{width:9px; height:9px; border:1.5px solid var(--ink2); border-radius:50%; flex:none; transition:.25s}
+.rail a .lbl{opacity:0; transform:translateX(-5px); transition:.25s; text-transform:uppercase}
+.rail a:hover .lbl,.rail a.active .lbl{opacity:1; transform:none}
+.rail a.active{color:var(--gold2)}
+.rail a.active .dot{background:var(--gold); border-color:var(--gold2)}
+@media(max-width:1240px){.rail{display:none}}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1180px; margin-inline:auto; padding-inline:clamp(20px,4vw,44px)}
+@media(min-width:1241px){.wrap{padding-left:96px}}
+section{padding-block:clamp(70px,9vw,120px); scroll-margin-top:26px; position:relative}
+section + section{border-top:1px solid var(--line)}
+
+/* ---------- section heads ---------- */
+.sec-head{display:flex; align-items:flex-end; gap:22px; margin-bottom:clamp(34px,5vw,58px)}
+.sec-no{font:600 clamp(44px,6vw,72px)/0.9 var(--mono); color:transparent; -webkit-text-stroke:1.5px var(--gold2); letter-spacing:-.04em; flex:none}
+.sec-kicker{font:600 10.5px/1 var(--mono); letter-spacing:.22em; color:var(--gold2); text-transform:uppercase; margin-bottom:10px}
+.sec-title{font-size:clamp(28px,4.2vw,46px); line-height:1.04}
+.sec-title em{font-style:italic; color:var(--green)}
+.line-reveal{overflow:hidden}
+.line-reveal>span{display:block; transform:translateY(112%); transition:transform .9s cubic-bezier(.19,1,.22,1)}
+.line-reveal.in>span{transform:none}
+.lede{max-width:66ch; font-size:clamp(16px,1.6vw,18.5px); color:var(--ink2)}
+.lede strong{color:var(--ink)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .8s ease,transform .8s cubic-bezier(.19,1,.22,1)}
+.reveal.in{opacity:1; transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ---------- masthead ---------- */
+.masthead{padding-top:clamp(36px,5vw,64px); padding-bottom:0; border-bottom:1px solid var(--line)}
+.mast-top{display:flex; justify-content:space-between; gap:14px; font:500 10px/1.5 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--ink2); border-block:1px solid var(--line); padding:10px 2px; margin-bottom:clamp(30px,4vw,54px)}
+.mast-grid{display:grid; grid-template-columns:1.06fr .94fr; gap:clamp(28px,4vw,60px); align-items:start}
+@media(max-width:960px){.mast-grid{grid-template-columns:1fr}}
+.eyebrow{font:600 11px/1 var(--mono); letter-spacing:.24em; color:var(--terra); text-transform:uppercase; margin-bottom:22px; display:flex; align-items:center; gap:12px}
+.eyebrow::before{content:""; width:34px; height:2px; background:var(--terra)}
+.mast-title{font-size:clamp(44px,6.6vw,86px); line-height:.97; font-weight:620; letter-spacing:-.02em}
+.mast-title .thin{font-weight:420; font-style:italic; color:var(--green)}
+.scramble-line{margin-top:20px; font:600 clamp(13px,1.7vw,17px)/1.4 var(--mono); letter-spacing:.18em; color:var(--gold2); text-transform:uppercase; min-height:1.4em}
+.mast-sub{margin-top:22px; max-width:52ch; color:var(--ink2); font-size:clamp(15px,1.5vw,17.5px)}
+.stamp{display:inline-block; margin-top:30px; border:2.5px solid var(--terra); outline:1.5px solid var(--terra); outline-offset:3px; border-radius:3px; color:var(--terra); padding:.75em 1.1em; font:600 11px/1.6 var(--mono); letter-spacing:.16em; text-transform:uppercase; transform:rotate(-2.4deg); background:rgba(180,80,42,.05)}
+.route{margin-top:clamp(34px,4vw,52px); display:flex; align-items:center; gap:16px; padding:20px 0 8px}
+.route-node{font:600 11px/1.5 var(--mono); letter-spacing:.1em; text-transform:uppercase}
+.route-node span{display:block; font-weight:400; color:var(--ink2); letter-spacing:.14em; font-size:9.5px}
+.route-line{position:relative; flex:1; height:2px; background:repeating-linear-gradient(90deg,var(--gold2) 0 8px,transparent 8px 15px); animation:dash 1.4s linear infinite}
+@keyframes dash{to{background-position:15px 0}}
+.route-ship{position:absolute; top:50%; left:0; transform:translate(-50%,-58%); font-size:17px; animation:sail 11s linear infinite}
+@keyframes sail{0%{left:0}100%{left:100%}}
+.mast-media{position:relative}
+.frame{border:1px solid var(--ink); background:var(--card); padding:10px; box-shadow:10px 10px 0 rgba(30,75,54,.16)}
+.frame .ph{overflow:hidden; position:relative}
+.frame img{width:100%; height:auto; animation:breathe 19s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1.6%,1.4%)}}
+.frame figcaption{display:flex; justify-content:space-between; gap:10px; padding:10px 4px 2px; font:500 9.5px/1.5 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--ink2)}
+.frame .tag{position:absolute; top:22px; left:-14px; background:var(--green2); color:var(--cream); font:600 9.5px/1 var(--mono); letter-spacing:.18em; padding:8px 12px; transform:rotate(-2deg); z-index:2}
+.mast-foot{display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:clamp(26px,3vw,40px); padding-block:16px 26px; font:500 10px/1.6 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--ink2)}
+.mast-foot b{color:var(--gold2)}
+
+/* ---------- prologue ---------- */
+.pull{font-family:var(--disp); font-style:italic; font-weight:520; font-size:clamp(26px,3.6vw,44px); line-height:1.16; color:var(--green2); max-width:24em; position:relative; padding-left:clamp(22px,3vw,40px)}
+.pull::before{content:"“"; position:absolute; left:0; top:-.12em; font-size:1.6em; color:var(--gold)}
+.stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:clamp(36px,5vw,56px)}
+@media(max-width:860px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card); padding:22px 22px 18px}
+.stat .num{font:600 clamp(24px,2.8vw,34px)/1 var(--mono); color:var(--green2); letter-spacing:-.02em}
+.stat .num small{font-size:.55em; color:var(--gold2)}
+.stat p{margin-top:8px; font:500 9.5px/1.6 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--ink2)}
+
+/* ---------- tables ---------- */
+.table-scroll{overflow-x:auto; border:1px solid var(--ink); background:var(--card); box-shadow:8px 8px 0 rgba(198,146,46,.18)}
+table.cmp{width:100%; min-width:820px; border-collapse:collapse; font-size:13.5px}
+.cmp th,.cmp td{padding:14px 16px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+.cmp thead th{background:var(--green2); color:var(--cream); font:600 10px/1.5 var(--mono); letter-spacing:.16em; text-transform:uppercase}
+.cmp thead th.hl{background:var(--gold); color:var(--green2)}
+.cmp td:nth-child(1){font:600 10.5px/1.6 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--ink2); width:15%}
+.cmp td:nth-child(2){background:rgba(198,146,46,.10); font-weight:600; color:var(--green2)}
+.cmp td:nth-child(3){color:var(--terra)}
+.cmp td:nth-child(4){font-family:var(--disp); font-style:italic; font-size:14.5px; color:var(--ink)}
+.cmp tbody tr{transition:background .2s}
+.cmp tbody tr:hover{background:rgba(30,75,54,.05)}
+.cmp tbody tr:last-child td{border-bottom:none}
+.fieldnote{margin-top:26px; border-left:3px solid var(--gold); background:var(--card2); padding:18px 22px; font-family:var(--disp); font-style:italic; font-size:clamp(16px,1.7vw,19px); color:var(--green2); max-width:62ch}
+.fieldnote b{font-family:var(--mono); font-style:normal; font-size:9.5px; letter-spacing:.2em; color:var(--gold2); display:block; margin-bottom:6px}
+
+/* ---------- SKU cards ---------- */
+.sku-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:8px}
+@media(max-width:900px){.sku-grid{grid-template-columns:1fr}}
+.sku{background:var(--card); border:1px solid var(--line); border-top:4px solid var(--sc,var(--green)); padding:24px 22px; transition:transform .35s cubic-bezier(.19,1,.22,1),box-shadow .35s}
+.sku:hover{transform:translateY(-7px); box-shadow:0 22px 40px -18px rgba(27,24,15,.35)}
+.sku .no{font:600 10px/1 var(--mono); letter-spacing:.2em; color:var(--sc,var(--green)); text-transform:uppercase}
+.sku h3{font-size:23px; margin:10px 0 4px}
+.sku .grain-latin{font:italic 400 12px/1.5 var(--disp); color:var(--ink2)}
+.sku .row{margin-top:14px; padding-top:12px; border-top:1px dashed var(--line2); font-size:13px}
+.sku .row b{display:block; font:600 9px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--ink2); margin-bottom:6px}
+.sku .chip{display:inline-block; margin-top:14px; font:600 9px/1 var(--mono); letter-spacing:.16em; padding:6px 9px; border:1px solid var(--sc,var(--green)); color:var(--sc,var(--green)); text-transform:uppercase}
+.pouch-strip{display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(24px,4vw,54px); align-items:center; margin-bottom:clamp(36px,5vw,56px)}
+@media(max-width:900px){.pouch-strip{grid-template-columns:1fr}}
+.pouch-strip .frame{box-shadow:-10px 10px 0 rgba(180,80,42,.14)}
+
+/* ---------- lab protocol ---------- */
+.lab{background:var(--green2); color:var(--cream); padding:clamp(28px,4vw,52px); margin-top:clamp(40px,5vw,60px); position:relative; overflow:hidden}
+.lab::after{content:"SS 304"; position:absolute; right:-14px; bottom:-30px; font:600 120px/1 var(--mono); color:rgba(239,228,196,.05); letter-spacing:-.04em}
+.lab h3{font-size:clamp(24px,3vw,34px); color:var(--goldsoft)}
+.lab .warn{margin-top:14px; max-width:70ch; color:var(--cream2); font-size:15px}
+.lab .warn b{color:var(--gold)}
+.rancid{display:flex; align-items:center; gap:0; margin:30px 0 8px; position:relative; z-index:1}
+.rancid .seg{flex:1; height:2px; background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 12px); animation:dash 1.2s linear infinite}
+.rnode{flex:none; text-align:center; width:33%}
+.rnode i{display:block; width:12px; height:12px; border-radius:50%; margin:0 auto 8px; border:2px solid var(--green2); background:var(--gold)}
+.rnode.bad i{background:var(--terra)}
+.rnode b{font:600 10px/1.5 var(--mono); letter-spacing:.14em; text-transform:uppercase; display:block}
+.rnode span{font-size:11px; color:var(--cream2)}
+.protocols{display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:30px; position:relative; z-index:1}
+@media(max-width:1000px){.protocols{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.protocols{grid-template-columns:1fr}}
+.proto{border:1px solid rgba(239,228,196,.25); padding:16px 15px; background:rgba(15,46,33,.5); transition:background .3s,transform .3s}
+.proto:hover{background:rgba(198,146,46,.14); transform:translateY(-4px)}
+.proto .n{font:600 22px/1 var(--mono); color:var(--gold)}
+.proto h4{font:600 11px/1.4 var(--mono); letter-spacing:.14em; text-transform:uppercase; margin:10px 0 8px; color:var(--goldsoft)}
+.proto p{font-size:12px; color:var(--cream2); line-height:1.6}
+.proto p b{color:var(--cream)}
+
+/* ---------- gauge ---------- */
+.gauge-wrap{display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(24px,3.5vw,44px); align-items:stretch; margin-top:10px}
+@media(max-width:940px){.gauge-wrap{grid-template-columns:1fr}}
+.gauge-card{background:var(--card); border:1px solid var(--ink); padding:clamp(24px,3vw,36px); box-shadow:8px 8px 0 rgba(30,75,54,.15)}
+.gauge-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:20px}
+.gauge-top label{font:600 10px/1.5 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--ink2)}
+.gauge-top output{font:600 clamp(30px,3.6vw,44px)/1 var(--mono); color:var(--green2); letter-spacing:-.02em}
+.gauge-top output small{font-size:.45em; color:var(--gold2)}
+input[type=range]{-webkit-appearance:none; appearance:none; width:100%; height:12px; border-radius:8px; border:1px solid var(--ink); cursor:pointer; outline-offset:5px;
+  background:linear-gradient(90deg,var(--terra) 0 25%,var(--amber) 25% 62.5%,var(--green) 62.5% 100%)}
+input[type=range].plain{background:linear-gradient(90deg,var(--gold) var(--p,50%),var(--card2) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:26px; height:26px; border-radius:50%; background:var(--card); border:3.5px solid var(--ink); box-shadow:0 3px 8px rgba(0,0,0,.3); cursor:grab}
+input[type=range]::-moz-range-thumb{width:20px; height:20px; border-radius:50%; background:var(--card); border:3.5px solid var(--ink); cursor:grab}
+.zones{display:flex; margin-top:10px; font:600 9px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase}
+.zones span{padding:7px 0 0; position:relative; color:var(--ink2)}
+.zones .zs{width:25%}.zones .zm{width:37.5%}.zones .zg{width:37.5%; text-align:right}
+.budget-chip{margin-top:22px; display:inline-block; background:var(--goldsoft); border:1px dashed var(--gold2); padding:9px 13px; font:600 10px/1.6 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--gold2)}
+.verdict{border:1px solid var(--line); background:var(--card2); padding:clamp(24px,3vw,34px); display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; transition:background .4s}
+.verdict .vtag{font:600 10px/1 var(--mono); letter-spacing:.22em; text-transform:uppercase}
+.verdict h3{font-size:clamp(24px,2.8vw,34px); margin:12px 0 10px}
+.verdict p{font-size:14px; color:var(--ink2); max-width:44ch}
+.verdict .vstamp{position:absolute; right:18px; top:16px; border:2.5px solid currentColor; border-radius:3px; padding:7px 11px; font:600 11px/1 var(--mono); letter-spacing:.2em; transform:rotate(6deg)}
+.verdict .vstamp.punch{animation:punch .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes punch{0%{transform:rotate(6deg) scale(1.7); opacity:0}100%{transform:rotate(6deg) scale(1); opacity:1}}
+.v-stop{--vc:var(--terra)} .v-mod{--vc:var(--amber)} .v-go{--vc:var(--green)}
+.verdict .vtag,.verdict .vstamp{color:var(--vc)}
+.verdict{border-color:var(--vc)}
+.verdict h3{color:var(--vc)}
+
+/* ---------- compliance timeline ---------- */
+.tline{position:relative; margin-top:12px; padding-left:34px}
+.tline::before{content:""; position:absolute; left:10px; top:6px; bottom:6px; width:2px; background:repeating-linear-gradient(180deg,var(--gold2) 0 7px,transparent 7px 13px)}
+.tstep{position:relative; padding:0 0 34px 14px}
+.tstep:last-child{padding-bottom:0}
+.tstep::before{content:""; position:absolute; left:-30px; top:5px; width:14px; height:14px; border-radius:50%; background:var(--paper); border:3px solid var(--gold2)}
+.tstep .when{font:600 9.5px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--terra); display:inline-block; border:1px solid var(--terra); padding:5px 8px; margin-bottom:10px}
+.tstep h3{font-size:21px}
+.tstep h3 .cost{font:600 11px/1 var(--mono); color:var(--green); letter-spacing:.1em; margin-left:10px; vertical-align:middle}
+.tstep p{margin-top:8px; max-width:64ch; font-size:14.5px; color:var(--ink2)}
+
+/* ---------- hedge / export ---------- */
+.map-band{margin:0 calc(50% - 50vw); border-block:1px solid var(--ink); overflow:hidden; position:relative}
+.map-band img{width:100%; height:clamp(220px,38vw,420px); object-fit:cover; filter:sepia(.25) saturate(.9); animation:breathe 24s ease-in-out infinite alternate}
+.map-band .cap{position:absolute; left:0; bottom:0; background:var(--green2); color:var(--cream); font:600 10px/1.6 var(--mono); letter-spacing:.18em; text-transform:uppercase; padding:9px 16px}
+.ban-board{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:clamp(30px,4vw,46px) 0}
+@media(max-width:760px){.ban-board{grid-template-columns:1fr}}
+.ban{border:1px solid var(--line); padding:20px 22px; background:var(--card)}
+.ban.no{border-left:5px solid var(--terra)}
+.ban.yes{border-left:5px solid var(--green)}
+.ban .st{font:600 10px/1 var(--mono); letter-spacing:.2em; text-transform:uppercase}
+.ban.no .st{color:var(--terra)} .ban.yes .st{color:var(--green)}
+.ban h4{font-size:20px; margin:8px 0 6px}
+.ban p{font-size:13.5px; color:var(--ink2)}
+.hedge-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(22px,3vw,40px); align-items:start}
+@media(max-width:940px){.hedge-grid{grid-template-columns:1fr}}
+.calc{background:var(--card); border:1px solid var(--ink); padding:clamp(22px,3vw,32px); box-shadow:8px 8px 0 rgba(198,146,46,.2)}
+.calc h3{font-size:22px; margin-bottom:20px}
+.calc .ctl{margin-bottom:22px}
+.calc .ctl label{display:flex; justify-content:space-between; font:600 10px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--ink2); margin-bottom:10px}
+.calc .ctl label output{color:var(--green2); font-size:12px}
+.calc-out{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line)}
+.calc-out div{background:var(--card2); padding:14px 16px}
+.calc-out .big{grid-column:1/-1; background:var(--green2)}
+.calc-out b{display:block; font:600 9px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--ink2); margin-bottom:7px}
+.calc-out .big b{color:var(--goldsoft)}
+.calc-out span{font:600 19px/1 var(--mono); color:var(--green2); letter-spacing:-.01em}
+.calc-out .big span{color:var(--gold); font-size:clamp(24px,2.6vw,32px)}
+.fx-note{margin-top:14px; font:500 10px/1.7 var(--mono); letter-spacing:.1em; color:var(--ink2); text-transform:uppercase}
+
+/* ---------- dubai ---------- */
+.dubai-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(22px,3vw,40px)}
+@media(max-width:940px){.dubai-grid{grid-template-columns:1fr}}
+.panel{background:var(--card); border:1px solid var(--line); padding:clamp(22px,3vw,32px)}
+.panel h3{font-size:22px; margin-bottom:6px}
+.panel .sub{font:500 10px/1.6 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--ink2); margin-bottom:18px}
+ul.chk{list-style:none}
+.chk{display:flex; gap:14px; padding:13px 4px; border-bottom:1px dashed var(--line2); cursor:pointer; align-items:flex-start; transition:background .2s}
+.chk:hover{background:rgba(198,146,46,.07)}
+.chk:last-child{border-bottom:none}
+.chk .box{flex:none; width:20px; height:20px; border:2px solid var(--ink2); margin-top:2px; display:grid; place-items:center; transition:.25s; font:700 12px/1 var(--mono); color:transparent}
+.chk.done .box{background:var(--green); border-color:var(--green); color:var(--cream)}
+.chk.done .box::after{content:"✓"}
+.chk .txt{font-size:13.5px; color:var(--ink2)}
+.chk .txt strong{color:var(--ink); font-weight:600}
+.chk.done .txt{color:var(--ink2); text-decoration:line-through; text-decoration-color:rgba(30,75,54,.5)}
+.prog{margin-top:16px; font:600 10px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--gold2)}
+.gso{display:grid; gap:12px}
+.gso-card{border:1px solid var(--line); background:var(--card2); padding:16px 18px; display:flex; gap:16px; align-items:center; transition:transform .3s}
+.gso-card:hover{transform:translateX(6px)}
+.gso-card .ic{flex:none; width:44px; height:44px; border:1.5px solid var(--green); color:var(--green); display:grid; place-items:center; font:600 13px/1 var(--mono)}
+.gso-card h4{font:600 11px/1.5 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--green2)}
+.gso-card p{font-size:12.5px; color:var(--ink2); margin-top:3px}
+.gso-card.alert{border-color:var(--terra); background:rgba(180,80,42,.08)}
+.gso-card.alert .ic{border-color:var(--terra); color:var(--terra)}
+.gso-card.alert h4{color:var(--terra)}
+
+/* ---------- finance ---------- */
+.be{background:var(--card); border:1px solid var(--ink); padding:clamp(24px,3vw,38px); box-shadow:8px 8px 0 rgba(30,75,54,.15)}
+.be-row{display:grid; grid-template-columns:170px 1fr auto; gap:16px; align-items:center; padding:16px 0}
+@media(max-width:760px){.be-row{grid-template-columns:1fr; gap:8px}}
+.be-row + .be-row{border-top:1px dashed var(--line2)}
+.be-name{font:600 10.5px/1.6 var(--mono); letter-spacing:.14em; text-transform:uppercase}
+.be-name small{display:block; color:var(--ink2); font-weight:500}
+.be-bar{height:26px; background:var(--card2); border:1px solid var(--line); position:relative; overflow:hidden}
+.be-fill{position:absolute; inset:0 auto 0 0; width:0; transition:width 1.4s cubic-bezier(.19,1,.22,1)}
+.be-fill.safe{background:repeating-linear-gradient(-45deg,var(--green) 0 8px,var(--green3) 8px 16px)}
+.be-fill.danger{background:repeating-linear-gradient(-45deg,var(--terra) 0 8px,#9c4222 8px 16px)}
+.in .be-fill{width:var(--w)}
+.be-val{font:600 15px/1.4 var(--mono); color:var(--green2); white-space:nowrap}
+.be-val.dg{color:var(--terra)}
+.be-note{display:flex; justify-content:space-between; gap:14px; margin-top:18px; padding-top:16px; border-top:1px solid var(--line); font:500 10.5px/1.7 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--ink2)}
+.be-note b{color:var(--gold2)}
+.ccc{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:22px}
+@media(max-width:760px){.ccc{grid-template-columns:1fr}}
+.ccc .c{border:1px solid var(--line); background:var(--card); padding:18px 20px}
+.ccc .c .num{font:600 clamp(26px,3vw,36px)/1 var(--mono); color:var(--green2)}
+.ccc .c .num small{font-size:.5em; color:var(--gold2)}
+.ccc .c p{margin-top:8px; font:500 9.5px/1.7 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--ink2)}
+
+/* ---------- roadmap stacked cards ---------- */
+.stages{display:flex; flex-direction:column; gap:20px}
+.stage{position:sticky; background:var(--card); border:1px solid var(--ink); padding:clamp(22px,3vw,34px) clamp(22px,3.4vw,40px); display:grid; grid-template-columns:auto 1fr auto; gap:clamp(16px,3vw,36px); align-items:start; box-shadow:0 -14px 34px rgba(27,24,15,.12)}
+.stage:nth-child(1){top:84px}.stage:nth-child(2){top:98px}.stage:nth-child(3){top:112px}.stage:nth-child(4){top:126px}.stage:nth-child(5){top:140px}.stage:nth-child(6){top:154px}.stage:nth-child(7){top:168px}
+.stage .sno{font:600 clamp(38px,5vw,64px)/1 var(--mono); color:transparent; -webkit-text-stroke:1.5px var(--gold2)}
+.stage h3{font-size:clamp(20px,2.4vw,28px)}
+.stage h3 span{font:600 10px/1 var(--mono); letter-spacing:.2em; color:var(--gold2); text-transform:uppercase; display:block; margin-bottom:8px}
+.stage p{margin-top:8px; max-width:56ch; color:var(--ink2); font-size:14.5px}
+.stage .rule{flex:none; max-width:230px; border:1.5px solid var(--terra); color:var(--terra); padding:10px 13px; font:600 10px/1.6 var(--mono); letter-spacing:.1em; text-transform:uppercase; transform:rotate(1.6deg); background:rgba(180,80,42,.05)}
+.stage .rule b{display:block; letter-spacing:.2em; margin-bottom:4px}
+@media(max-width:820px){.stage{grid-template-columns:auto 1fr}.stage .rule{grid-column:1/-1; max-width:none}}
+.stage-end{height:12vh}
+
+/* ---------- gates ---------- */
+.gates{border:1px solid var(--ink); background:var(--card); box-shadow:10px 10px 0 rgba(180,80,42,.16)}
+.gates-head{display:flex; justify-content:space-between; align-items:center; gap:16px; background:var(--green2); color:var(--cream); padding:16px 22px; flex-wrap:wrap}
+.gates-head h3{font-size:clamp(18px,2.2vw,24px); color:var(--goldsoft)}
+.gates-head .gcount{font:600 11px/1 var(--mono); letter-spacing:.18em; color:var(--gold)}
+.gate{display:grid; grid-template-columns:120px 1fr 1.2fr; gap:18px; padding:20px 22px; border-top:1px solid var(--line); align-items:center; transition:background .3s}
+.gate:first-of-type{border-top:none}
+@media(max-width:860px){.gate{grid-template-columns:1fr}}
+.gate .btn{font:600 10px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; padding:11px 10px; border:2px solid var(--terra); color:var(--terra); background:transparent; cursor:pointer; transition:.25s}
+.gate .btn:hover{background:rgba(180,80,42,.1)}
+.gate .act{font-weight:600; font-size:15px}
+.gate .ev{font-size:13px; color:var(--ink2); border-left:2px dashed var(--line2); padding-left:16px}
+.gate .ev b{font:600 9px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--gold2); display:block; margin-bottom:5px}
+.gate.open{background:rgba(30,75,54,.06)}
+.gate.open .btn{border-color:var(--green); color:var(--cream); background:var(--green)}
+.gate.open .act{color:var(--green)}
+.gate-bar{height:6px; background:var(--card2)}
+.gate-bar i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold2),var(--gold)); transition:width .6s cubic-bezier(.19,1,.22,1)}
+
+/* ---------- footer ---------- */
+footer{background:var(--green2); color:var(--cream); padding:clamp(56px,7vw,90px) 0 34px; position:relative; overflow:hidden}
+footer .big{font-family:var(--disp); font-style:italic; font-size:clamp(30px,4.6vw,58px); line-height:1.08; color:var(--goldsoft); max-width:20em}
+footer .big b{color:var(--gold); font-style:normal}
+.foot-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:clamp(28px,4vw,60px); margin-top:clamp(34px,4vw,54px); padding-top:28px; border-top:1px solid rgba(239,228,196,.2)}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr}}
+.foot-grid p{font-size:13px; color:var(--cream2); max-width:56ch}
+.foot-grid .mono-l{font:600 10px/2 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--gold)}
+.foot-base{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:34px; font:500 9.5px/1.7 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:rgba(239,228,196,.55)}
+.foot-base a{color:var(--gold); text-decoration:none}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  .reveal{opacity:1; transform:none}
+  .line-reveal>span{transform:none}
+  .in .be-fill{width:var(--w)}
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div id="progressBar" aria-hidden="true"></div>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<nav class="rail" aria-label="Chapters">
+  <a href="#prologue" data-spy="prologue"><span class="dot"></span><span class="lbl">00 · Prologue</span></a>
+  <a href="#framework" data-spy="framework"><span class="dot"></span><span class="lbl">01 · Framework</span></a>
+  <a href="#stability" data-spy="stability"><span class="dot"></span><span class="lbl">02 · Stability</span></a>
+  <a href="#validation" data-spy="validation"><span class="dot"></span><span class="lbl">03 · Validation</span></a>
+  <a href="#compliance" data-spy="compliance"><span class="dot"></span><span class="lbl">04 · Compliance</span></a>
+  <a href="#hedge" data-spy="hedge"><span class="dot"></span><span class="lbl">05 · AED Hedge</span></a>
+  <a href="#dubai" data-spy="dubai"><span class="dot"></span><span class="lbl">06 · Dubai Access</span></a>
+  <a href="#finance" data-spy="finance"><span class="dot"></span><span class="lbl">07 · Finance</span></a>
+  <a href="#roadmap" data-spy="roadmap"><span class="dot"></span><span class="lbl">08 · Roadmap</span></a>
+  <a href="#gates" data-spy="gates"><span class="dot"></span><span class="lbl">09 · Gates</span></a>
+</nav>
+
+<!-- ============ MASTHEAD ============ -->
+<header class="masthead" id="top">
+  <div class="wrap">
+    <div class="mast-top">
+      <span>Playbook № 001 / 2026</span>
+      <span>Indo–UAE Agri-Trade Corridor</span>
+      <span>Status: <b style="color:var(--gold2)">Capital Protected</b></span>
+    </div>
+    <div class="mast-grid">
+      <div>
+        <p class="eyebrow">Field Playbook · 2026 Edition</p>
+        <h1 class="mast-title">The Lean Flour<br><span class="thin">&amp; Millet</span> Entrepreneur</h1>
+        <p class="scramble-line" id="scrambleLine" data-text="ZERO-CAPEX · MUMBAI → DUBAI">ZERO-CAPEX · MUMBAI → DUBAI</p>
+        <p class="mast-sub">A market-entry doctrine for the risk-averse founder: convert fixed overhead into variable cost, outsource the milling, own the brand and the export compliance — and never let the wheat ban throttle your supply chain.</p>
+        <div class="stamp">Minimum Viable Capital · ₹1,65,000<br>If you cannot protect it, you cannot protect the business</div>
+        <div class="route" aria-label="Trade route Mumbai to Dubai">
+          <div class="route-node">BOM · Nhava Sheva<span>18.92°N · 72.86°E</span></div>
+          <div class="route-line"><span class="route-ship">⛴</span></div>
+          <div class="route-node" style="text-align:right">DXB · Jebel Ali<span>24.98°N · 55.06°E</span></div>
+        </div>
+      </div>
+      <div class="mast-media reveal">
+        <figure class="frame">
+          <span class="tag">Corridor Asset · Ragi</span>
+          <div class="ph"><img src="https://image.qwenlm.ai/public_source/fe034460-4531-4ddf-8396-30b3dc695193/1db2e2b77-2ae6-4568-822f-c1af79a0d1f0.png" alt="Golden finger millet grains spilling from a jute sack"></div>
+          <figcaption><span>Finger millet (ragi)</span><span>The stability problem at the heart of this playbook</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="mast-foot">
+      <span>Compiled from corridor field notes</span>
+      <span>Doctrine: <b>Contract-first</b></span>
+      <span>FX anchor: <b>1 AED = ₹22.70</b> (mid-2026)</span>
+      <span>Version <b>2026.1</b></span>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ 00 PROLOGUE ============ -->
+<section id="prologue">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">00</span>
+      <div>
+        <p class="sec-kicker">Prologue · The Corridor Veteran’s Warning</p>
+        <h2 class="sec-title line-reveal"><span>Before you buy a single <em>pulverizer</em></span></h2>
+      </div>
+    </div>
+    <p class="lede reveal">I have watched countless entrepreneurs evaporate their life savings on stainless-steel pulverizers before selling a single bag of flour. In the 2026 regulatory landscape, the <strong>“asset-heavy” model is not just a relic — it is a liability</strong>. This playbook outlines a Zero-CAPEX strategy designed to preserve your liquidity while positioning you to capture the high-margin Dubai market.</p>
+    <blockquote class="pull reveal d1" style="margin-top:34px">If you cannot protect that capital, you cannot protect your business.</blockquote>
+    <div class="stat-row io reveal d2">
+      <div class="stat"><div class="num">₹<span class="count" data-to="165000" data-fmt="in">0</span></div><p>Minimum viable capital allocation</p></div>
+      <div class="stat"><div class="num">₹<span class="count" data-to="0">0</span></div><p>Target machinery CAPEX</p></div>
+      <div class="stat"><div class="num"><span class="count" data-to="20">0</span><small> days</small></div><p>Cash conversion cycle</p></div>
+      <div class="stat"><div class="num"><span class="count" data-to="1.5" data-dec="1">0</span><small>×</small></div><p>Capital recycled per month</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 FRAMEWORK ============ -->
+<section id="framework">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <div>
+        <p class="sec-kicker">Strategy</p>
+        <h2 class="sec-title line-reveal"><span>The Zero-CAPEX <em>Strategic Framework</em></span></h2>
+      </div>
+    </div>
+    <p class="lede reveal">For a first-time founder in Mumbai, purchasing industrial milling machinery and committing to factory leases creates a <strong>“debt trap” before validation</strong>. The Contract Manufacturing model converts fixed overhead into variable cost: you pay only for what you sell, bypassing industrial power tariffs and labor management entirely.</p>
+    <div class="table-scroll reveal d1" style="margin-top:36px">
+      <table class="cmp">
+        <thead><tr>
+          <th>Dimension</th><th class="hl">Contract Manufacturing · Model 1</th><th>In-House Setup · Model 4</th><th>The “So What?” for the Risk-Averse Owner</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Upfront CAPEX</td><td>₹0</td><td>₹3,50,000 – ₹6,00,000+</td><td>Contract model keeps your capital liquid for marketing.</td></tr>
+          <tr><td>Fixed Overhead</td><td>₹0 (100% variable)</td><td>₹45,000 – ₹1,20,000 / mo</td><td>In-house requires massive volume just to “stop the bleeding.”</td></tr>
+          <tr><td>Compliance</td><td>Marketer / Relabeler focus</td><td>Full manufacturing NOCs</td><td>You leverage the partner’s existing industrial licenses.</td></tr>
+          <tr><td>Capital at Risk</td><td>Low (inventory only)</td><td>Total (machinery / lease)</td><td>Failure in contract is a bruise; in-house is terminal.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="fieldnote reveal d2"><b>Field Note</b>By outsourcing, you focus on brand equity and export compliance — the only two things that actually generate the AED hedge we are targeting.</div>
+  </div>
+</section>
+
+<!-- ============ 02 STABILITY ============ -->
+<section id="stability">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <div>
+        <p class="sec-kicker">Product Selection · The Science of Stability</p>
+        <h2 class="sec-title line-reveal"><span>Millets are <em>biologically volatile</em></span></h2>
+      </div>
+    </div>
+    <div class="pouch-strip">
+      <figure class="frame reveal">
+        <div class="ph"><img src="https://image.qwenlm.ai/public_source/fe034460-4531-4ddf-8396-30b3dc695193/19edacb0d-90bb-444b-bb01-2e30a39366f1.png" alt="Three kraft pouches: Sprouted Ragi, Multi-Millet Blend, Jowar Sorghum with bilingual labels"></div>
+        <figcaption><span>SKU range · 500 g format</span><span>Bilingual from day one</span></figcaption>
+      </figure>
+      <p class="lede reveal d1">Success in the Mumbai-to-Dubai corridor requires solving for <strong>stability</strong>. Without technical intervention, your inventory will turn bitter before it clears Jebel Ali Port. Three SKUs carry the range — each with its own failure mode.</p>
+    </div>
+    <div class="sku-grid">
+      <article class="sku reveal" style="--sc:var(--green)">
+        <span class="no">SKU 01</span>
+        <h3>Sprouted Ragi</h3>
+        <p class="grain-latin">Finger millet ·Eleusine coracana</p>
+        <div class="row"><b>Target audience</b>Infant &amp; geriatric nutrition — the high-margin niche.</div>
+        <div class="row"><b>Primary stability risk</b>Ultra-high moisture / mold. Sprouting increases biological activity; requires an SS&nbsp;304 tray dryer for safe, uniform dehydration.</div>
+        <span class="chip">High-Margin Niche</span>
+      </article>
+      <article class="sku reveal d1" style="--sc:var(--gold2)">
+        <span class="no">SKU 02</span>
+        <h3>Multi-Millet Daily Blend</h3>
+        <p class="grain-latin">Jowar + Bajra + Ragi</p>
+        <div class="row"><b>Target audience</b>Diabetic-friendly staple alternative.</div>
+        <div class="row"><b>Primary stability risk</b>Fat oxidation (rancidity) driven by mixed lipid profiles across the three grains.</div>
+        <span class="chip">Staple Alternative</span>
+      </article>
+      <article class="sku reveal d2" style="--sc:var(--terra)">
+        <span class="no">SKU 03</span>
+        <h3>Single-Grain Sorghum</h3>
+        <p class="grain-latin">Jowar ·Sorghum bicolor</p>
+        <div class="row"><b>Target audience</b>Broad consumer staple — deep familiarity in Maharashtra.</div>
+        <div class="row"><b>Primary stability risk</b>Prone to enzymatic rancidity in Mumbai’s humidity.</div>
+        <span class="chip">Volume Driver</span>
+      </article>
+    </div>
+
+    <div class="lab reveal">
+      <h3>Technical Warning — Mycotoxins &amp; Enzymatic Control</h3>
+      <p class="warn">Millets contain <b>lipoxygenase</b>, an enzyme that breaks down fats into free fatty acids, creating a foul odour within <b>21 days</b>. To guarantee a 6-month shelf life, the following protocol is non-negotiable:</p>
+      <div class="rancid" aria-hidden="true">
+        <div class="rnode"><i></i><b>Day 0</b><span>Thermal deactivation</span></div>
+        <div class="seg"></div>
+        <div class="rnode bad"><i></i><b>Day 21</b><span>Untreated = rancid odour</span></div>
+        <div class="seg"></div>
+        <div class="rnode"><i></i><b>Month 6</b><span>Shelf-life target, secured</span></div>
+      </div>
+      <div class="protocols">
+        <div class="proto"><span class="n">1</span><h4>Thermal Deactivation</h4><p>Controlled heating via <b>tray dryer</b> to stabilize the grain and denature lipoxygenase.</p></div>
+        <div class="proto"><span class="n">2</span><h4>Moisture Control</h4><p>Maintain levels <b>below 13%</b> at all times, inbound to outbound.</p></div>
+        <div class="proto"><span class="n">3</span><h4>Nitrogen Flushing</h4><p>Mandate your packer cut residual oxygen to <b>&lt; 1.0%</b> using a continuous band sealer.</p></div>
+        <div class="proto"><span class="n">4</span><h4>Aflatoxin Standards</h4><p>India allows <b>30 µg/kg</b>; Dubai/UAE enforces <b>4–10 µg/kg</b>. Test every batch via an NABL-accredited lab before shipment.</p></div>
+        <div class="proto"><span class="n">5</span><h4>Storage Discipline</h4><p>Palletize stock <b>18 in</b> from walls and <b>6 in</b> off the floor to block moisture migration.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 VALIDATION ============ -->
+<section id="validation">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <div>
+        <p class="sec-kicker">The 30-Day Pre-Order Validation Protocol</p>
+        <h2 class="sec-title line-reveal"><span>Spend on <em>intent to pay</em>, not interest</span></h2>
+      </div>
+    </div>
+    <p class="lede reveal">A <strong>₹25,000 micro-budget</strong> funds digital mockups and hyper-local marketing in Mumbai’s high-income residential societies. The campaign’s verified deposits — not your optimism — decide the Go/No-Go. Drag the dial:</p>
+    <div class="gauge-wrap" style="margin-top:36px">
+      <div class="gauge-card reveal">
+        <div class="gauge-top"><label for="preorderRange">Verified pre-orders (deposits paid)</label><output id="gaugeOut">0 <small>kg</small></output></div>
+        <input type="range" id="preorderRange" min="0" max="400" step="5" value="0" aria-label="Verified pre-orders in kilograms">
+        <div class="zones"><span class="zs">Stop · &lt;100</span><span class="zm">Modify · 100–249</span><span class="zg">Proceed · 250+</span></div>
+        <span class="budget-chip">₹25,000 micro-budget · mockups + hyper-local society push</span>
+      </div>
+      <div class="verdict v-stop reveal d1" id="verdictCard">
+        <div>
+          <p class="vtag" id="verdictTag">No-Go · Stop</p>
+          <h3 id="verdictHead">Walk away</h3>
+          <p id="verdictBody">Pre-orders below 100 kg. Refund every deposit and walk away — your capital remains intact. That is the model working, not failing.</p>
+        </div>
+        <span class="vstamp" id="verdictStamp">STOP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 COMPLIANCE ============ -->
+<section id="compliance">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <div>
+        <p class="sec-kicker">Domestic Compliance · The Maharashtra Legal Suite</p>
+        <h2 class="sec-title line-reveal"><span>Sell without <em>manufacturing liability</em></span></h2>
+      </div>
+    </div>
+    <p class="lede reveal">Register under the FSSAI <strong>“Marketer / Relabeler”</strong> category via the FoSCoS portal. The 2026 regulatory sequence, in order of execution:</p>
+    <div class="tline" style="margin-top:40px">
+      <div class="tstep reveal"><span class="when">Immediate · Free</span><h3>Udyam MSME<span class="cost">₹0</span></h3><p>Instant registration. Essential for business banking and every downstream license.</p></div>
+      <div class="tstep reveal"><span class="when">Step 02</span><h3>FSSAI Marketer License<span class="cost">₹100 / yr · Basic</span></h3><p>Ensure your manufacturing partner employs a Quality Supervisor with a degree in Food Tech, Chemistry, or Microbiology — their credential anchors your license.</p></div>
+      <div class="tstep reveal"><span class="when">Step 03 · Mandatory</span><h3>GST Registration<span class="cost">Required</span></h3><p>Non-negotiable for e-commerce listings and for export.</p></div>
+      <div class="tstep reveal"><span class="when">May 29, 2026 · Third Amendment Rules</span><h3>LMPC Packer Registration<span class="cost">Director</span></h3><p>Under the May 29, 2026 Third Amendment Rules, register a dedicated Director for packaging compliance.</p></div>
+      <div class="tstep reveal"><span class="when">By July 1, 2026</span><h3>E-Commerce Origin Filter<span class="cost">Live</span></h3><p>Ensure your country-of-origin filters are active on all online listings before the deadline.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 HEDGE ============ -->
+<section id="hedge">
+  <div class="map-band reveal">
+    <img src="https://image.qwenlm.ai/public_source/fe034460-4531-4ddf-8396-30b3dc695193/17540e40e-129e-41a2-b2a2-3e4937c15485.png" alt="Vintage engraved map of the Arabian Sea trade route between Mumbai and Dubai">
+    <span class="cap">The Corridor · Nhava Sheva → Jebel Ali</span>
+  </div>
+  <div class="wrap" style="padding-top:clamp(48px,6vw,72px)">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <div>
+        <p class="sec-kicker">The Dubai Export Pivot</p>
+        <h2 class="sec-title line-reveal"><span>Bypassing the wheat ban, <em>earning the AED hedge</em></span></h2>
+      </div>
+    </div>
+    <div class="ban-board">
+      <div class="ban no reveal"><span class="st">✕ Prohibition Risk</span><h4>Wheat Products</h4><p>Subject to frequent Indian export prohibitions under domestic price-stabilization policy. Your supply chain gets throttled at the worst moment.</p></div>
+      <div class="ban yes reveal d1"><span class="st">✓ Exempt</span><h4>Millets</h4><p>Smart traders focus on millets because they sit outside the wheat-product prohibitions — the corridor stays open when others close.</p></div>
+    </div>
+    <div class="hedge-grid">
+      <div class="calc reveal">
+        <h3>AED Hedge Calculator</h3>
+        <div class="ctl">
+          <label for="unitsRange">Export volume · 500 g bags / mo <output id="unitsOut">500</output></label>
+          <input type="range" class="plain" id="unitsRange" min="0" max="2000" step="10" value="500">
+        </div>
+        <div class="ctl">
+          <label for="priceRange">Dubai retail · AED per bag <output id="priceOut">AED 15.0</output></label>
+          <input type="range" class="plain" id="priceRange" min="8" max="30" step="0.5" value="15">
+        </div>
+        <div class="calc-out">
+          <div class="big"><b>Gross revenue / month</b><span id="outRevAed">AED 7,500</span></div>
+          <div><b>In ₹ (× 22.70)</b><span id="outRevInr">₹1,70,250</span></div>
+          <div><b>Est. net @ 70% margin</b><span id="outNetInr">₹1,19,175</span></div>
+        </div>
+        <p class="fx-note">Illustrative · playbook benchmark: net margins on a 500 g bag of sprouted ragi can exceed 70% at 1 AED = ₹22.70 (mid-2026), far outperforming domestic retail.</p>
+      </div>
+      <div class="reveal d1">
+        <p class="lede">Selling in Dubai means earning in Dirhams — a currency peg that hedges your rupee costs. At <strong>1 AED = ₹22.70</strong>, the same 500 g bag that fights for margin in Mumbai retail clears <strong>70%+ net</strong> on a Dubai shelf. The export pivot is not growth; it is margin architecture.</p>
+        <div class="fieldnote" style="margin-top:24px"><b>Corridor Rule</b>Domestic first, Dirhams second: achieve ₹2,00,000/month revenue before eyeing export.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 DUBAI ============ -->
+<section id="dubai">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <div>
+        <p class="sec-kicker">UAE Market Access · Dubai Municipality Standards</p>
+        <h2 class="sec-title line-reveal"><span>Navigating <em>ZAD / FIRS</em> without rejection</span></h2>
+      </div>
+    </div>
+    <div class="dubai-grid">
+      <div class="panel reveal">
+        <h3>Regulatory Checklist</h3>
+        <p class="sub">Tap to clear · <span id="dubaiCount">0 / 4</span></p>
+        <ul class="chk" id="dubaiList">
+          <li class="chk" role="checkbox" aria-checked="false" tabindex="0"><span class="box"></span><span class="txt"><strong>APEDA RCMC — ₹5,900.</strong> Mandatory for agricultural exports.</span></li>
+          <li class="chk" role="checkbox" aria-checked="false" tabindex="0"><span class="box"></span><span class="txt"><strong>Municipality deposit — AED 15,000.</strong> Refundable, required for food importers in Dubai.</span></li>
+          <li class="chk" role="checkbox" aria-checked="false" tabindex="0"><span class="box"></span><span class="txt"><strong>Original Phytosanitary Certificate</strong> from the Ministry of Agriculture.</span></li>
+          <li class="chk" role="checkbox" aria-checked="false" tabindex="0"><span class="box"></span><span class="txt"><strong>Health Certificate</strong> issued by FSSAI.</span></li>
+        </ul>
+        <p class="prog">Portal: ZAD electronic portal · FIRS (Food Import &amp; Re-export System)</p>
+      </div>
+      <div class="panel reveal d1">
+        <h3>Labeling Standards · GSO 2233:2021</h3>
+        <p class="sub">Four hard rules · customs-enforced</p>
+        <div class="gso">
+          <div class="gso-card"><span class="ic">ع/E</span><div><h4>Bilingual</h4><p>Arabic and English are mandatory on all consumer-facing text.</p></div></div>
+          <div class="gso-card"><span class="ic">kJ</span><div><h4>Nutrient Profile</h4><p>Energy table must show both kJ and kcal.</p></div></div>
+          <div class="gso-card"><span class="ic">1.6</span><div><h4>Font Height</h4><p>Mandatory safety text at least 1.6 mm.</p></div></div>
+          <div class="gso-card alert"><span class="ic">✕</span><div><h4>No Stickers</h4><p>Production &amp; expiry dates printed directly on the package. Adhesive stickers for dates = immediate customs rejection.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 FINANCE ============ -->
+<section id="finance">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <div>
+        <p class="sec-kicker">Financial Engineering · Break-Even &amp; Cash Flow</p>
+        <h2 class="sec-title line-reveal"><span>Profitability at <em>negligible volume</em></span></h2>
+      </div>
+    </div>
+    <div class="be io reveal">
+      <div class="be-row">
+        <div class="be-name">Contract Model<small>Scenario A · Safe Zone</small></div>
+        <div class="be-bar"><span class="be-fill safe" style="--w:3%"></span></div>
+        <div class="be-val"><span class="count" data-to="108">0</span> units/mo · 54 kg</div>
+      </div>
+      <div class="be-row">
+        <div class="be-name">In-House Model<small>Danger Zone · burn rate</small></div>
+        <div class="be-bar"><span class="be-fill danger" style="--w:100%"></span></div>
+        <div class="be-val dg"><span class="count" data-to="1800" data-fmt="in">0</span> kg/mo</div>
+      </div>
+      <div class="be-note"><span><b>Safe Zone:</b> one WhatsApp group or one boutique store clears it</span><span><b>Danger Zone:</b> massive scale + staff to stop the bleeding</span><span>Volume gap ≈ <b>33×</b></span></div>
+    </div>
+    <div class="ccc io reveal d1">
+      <div class="c"><div class="num">₹<span class="count" data-to="15000" data-fmt="in">0</span><small>/mo</small></div><p>Fixed costs kept deliberately thin</p></div>
+      <div class="c"><div class="num"><span class="count" data-to="20">0</span><small> days</small></div><p>Cash conversion cycle</p></div>
+      <div class="c"><div class="num"><span class="count" data-to="1.5" data-dec="1">0</span><small>×</small></div><p>Limited capital recycled every month</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 ROADMAP ============ -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">08</span>
+      <div>
+        <p class="sec-kicker">The 7-Stage Scaling Roadmap · 2026 Milestones</p>
+        <h2 class="sec-title line-reveal"><span>Stack the stages, <em>never skip one</em></span></h2>
+      </div>
+    </div>
+    <div class="stages">
+      <article class="stage"><span class="sno">S0</span><div><h3><span>Stage 0 · Validation</span>30-day pre-order test</h3><p>Run the micro-campaign in high-income Mumbai societies. Deposits, not likes, are the signal.</p></div><div class="rule"><b>Rule</b>Do not buy grain yet.</div></article>
+      <article class="stage"><span class="sno">S1</span><div><h3><span>Stage 1 · Pilot Run</span>Contract run — 500 units</h3><p>First production through the partner line; watch the SS 304 dryer and band-sealer O₂ readings.</p></div><div class="rule"><b>Rule</b>Manual labels until shelf-stability is proven over 60 days.</div></article>
+      <article class="stage"><span class="sno">S2</span><div><h3><span>Stage 2 · Growth</span>Target Mumbai retail</h3><p>Place the range in boutique stores and society networks; let repeat purchase pull the range.</p></div><div class="rule"><b>Rule</b>Do not spend on professional signage yet.</div></article>
+      <article class="stage"><span class="sno">S3</span><div><h3><span>Stage 3 · Compliance</span>LMPC + Trademark</h3><p>Lock the packaging-compliance directorship and brand protection under the May 29, 2026 rules.</p></div><div class="rule"><b>Rule</b>File under the May 29, 2026 amendment window.</div></article>
+      <article class="stage"><span class="sno">S4</span><div><h3><span>Stage 4 · Digital Onboarding</span>Quick-commerce: Blinkit / Zepto</h3><p>List the proven SKUs where Mumbai’s impulse grocery spend lives.</p></div><div class="rule"><b>Rule</b>₹2,00,000/month revenue before eyeing export.</div></article>
+      <article class="stage"><span class="sno">S5</span><div><h3><span>Stage 5 · Export Readiness</span>APEDA RCMC + label approval</h3><p>Secure the RCMC and run label artwork through Dubai Municipality FIRS/ZAD pre-assessment.</p></div><div class="rule"><b>Rule</b>Artwork passes pre-assessment before any shipment.</div></article>
+      <article class="stage"><span class="sno">S6</span><div><h3><span>Stage 6 · Dubai Pilot</span>1 MT consignment to Jebel Ali</h3><p>First Dirham-earning shipment; lock supply at the source to absorb crop shocks.</p></div><div class="rule"><b>Rule</b>Lock 6-month contracts with Farmer Producer Organizations.</div></article>
+    </div>
+    <div class="stage-end"></div>
+  </div>
+</section>
+
+<!-- ============ 09 GATES ============ -->
+<section id="gates">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">09</span>
+      <div>
+        <p class="sec-kicker">Master Capital-Protection Checklist</p>
+        <h2 class="sec-title line-reveal"><span>“Do not spend money <em>until…</em>”</span></h2>
+      </div>
+    </div>
+    <p class="lede reveal">Five capital gates. A gate opens only when its evidence exists. Toggle each gate as you secure it — the meter is your discipline score.</p>
+    <div class="gates reveal d1" style="margin-top:34px">
+      <div class="gates-head"><h3>Capital Gates · Evidence-Gated Spending</h3><span class="gcount" id="gateCount">0 / 5 CLEARED</span></div>
+      <div class="gate-bar"><i id="gateBarFill"></i></div>
+      <div class="gate"><button class="btn" aria-pressed="false">🔒 Locked</button><div class="act">Purchase raw grains</div><div class="ev"><b>Evidence required</b>Pre-order campaign secures &gt;250 kg in paid commitments.</div></div>
+      <div class="gate"><button class="btn" aria-pressed="false">🔒 Locked</button><div class="act">Finalize pouch artwork</div><div class="ev"><b>Evidence required</b>Contract manufacturer verifies technical dimensions and SS 304 dryer capacity.</div></div>
+      <div class="gate"><button class="btn" aria-pressed="false">🔒 Locked</button><div class="act">Print volume pouches</div><div class="ev"><b>Evidence required</b>Pilot batch (500 units) passes the 60-day shelf-life and rancidity test.</div></div>
+      <div class="gate"><button class="btn" aria-pressed="false">🔒 Locked</button><div class="act">Apply for APEDA / export</div><div class="ev"><b>Evidence required</b>Domestic sales exceed 1,000 kg/month consistently.</div></div>
+      <div class="gate"><button class="btn" aria-pressed="false">🔒 Locked</button><div class="act">Ship to Dubai</div><div class="ev"><b>Evidence required</b>Label artwork passes Dubai Municipality FIRS/ZAD pre-assessment.</div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <p class="big">Protect the <b>₹1,65,000</b>. Everything else — the brand, the Dirhams, the Dubai shelf — is built on top of that discipline.</p>
+    <div class="foot-grid">
+      <p>A Zero-CAPEX doctrine for the Indo–UAE agri-trade corridor: contract the milling, own the brand and the export compliance, validate with deposits, and let the AED hedge do the heavy lifting. Failure in this model is a bruise; in the asset-heavy model it is terminal.</p>
+      <div class="mono-l">Corridor · BOM ⇄ DXB<br>FX anchor · 1 AED = ₹22.70<br>Doctrine · Contract-first<br>Edition · 2026.1</div>
+    </div>
+    <div class="foot-base">
+      <span>Field estimates compiled along the corridor — verify current FSSAI / APEDA / Dubai Municipality notifications before committing capital.</span>
+      <a href="#top">↑ Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- ticker ---------- */
+var items = ["1 AED = ₹22.70 (mid-2026)","Nhava Sheva → Jebel Ali","Millets exempt from wheat export ban","GSO 2233:2021 label standard","FSSAI FoSCoS · Marketer / Relabeler","APEDA RCMC ₹5,900","Dubai Municipality deposit AED 15,000","LMPC Third Amendment · May 29, 2026","Moisture < 13% · O₂ < 1.0%","Aflatoxin UAE limit 4–10 µg/kg","Break-even 108 units / mo · contract model","Cash conversion cycle · 20 days"];
+var half = items.map(function(t){return '<span>'+t+'</span><span class="sep">◆</span>';}).join('');
+document.getElementById('tickerTrack').innerHTML = half + half;
+
+/* ---------- progress bar ---------- */
+var bar = document.getElementById('progressBar'), ticking=false;
+function onScroll(){ if(ticking) return; ticking=true;
+  requestAnimationFrame(function(){ var h=document.documentElement; bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'; ticking=false; });
+}
+window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ---------- number formatting ---------- */
+function fmtNum(v,dec,fmt){ var o={minimumFractionDigits:dec,maximumFractionDigits:dec};
+  return fmt==='in' ? v.toLocaleString('en-IN',o) : v.toLocaleString('en-US',o); }
+function runCount(el){ if(el.dataset.done) return; el.dataset.done=1;
+  var to=parseFloat(el.dataset.to), dec=+(el.dataset.dec||0), fmt=el.dataset.fmt;
+  if(reduced){ el.textContent=fmtNum(to,dec,fmt); return; }
+  var t0=performance.now(), dur=1500;
+  (function step(t){ var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+    el.textContent=fmtNum(to*e,dec,fmt); if(p<1) requestAnimationFrame(step); })(t0);
+}
+
+/* ---------- reveal observer ---------- */
+var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in');
+  en.target.querySelectorAll('.count').forEach(runCount); io.unobserve(en.target); } }); },{threshold:.18});
+document.querySelectorAll('.reveal,.line-reveal,.io').forEach(function(el){ io.observe(el); });
+
+/* ---------- rail scrollspy ---------- */
+var links = document.querySelectorAll('.rail a');
+var spy = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){
+  links.forEach(function(a){ a.classList.toggle('active', a.dataset.spy===en.target.id); }); } }); },
+  {rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section, header.masthead').forEach(function(s){ if(s.id) spy.observe(s); });
+
+/* ---------- scramble decode ---------- */
+var sc = document.getElementById('scrambleLine');
+if(sc && !reduced){ var fin=sc.dataset.text, chars='₹#%&◆014789ABDEKLMNRSTUX·→', t0=performance.now(), dur=1300;
+  (function tick(t){ var p=Math.min(1,(t-t0)/dur), reveal=Math.floor(p*fin.length), out='';
+    for(var i=0;i<fin.length;i++){ var c=fin[i]; out += (c===' '||i<reveal) ? c : chars[Math.floor(Math.random()*chars.length)]; }
+    sc.textContent=out; if(p<1) requestAnimationFrame(tick); else sc.textContent=fin; })(t0);
+}
+
+/* ---------- pre-order gauge ---------- */
+var range=document.getElementById('preorderRange'), out=document.getElementById('gaugeOut'),
+    card=document.getElementById('verdictCard'), tag=document.getElementById('verdictTag'),
+    head=document.getElementById('verdictHead'), body=document.getElementById('verdictBody'),
+    stamp=document.getElementById('verdictStamp');
+var STATES={
+  stop:{cls:'v-stop',tag:'No-Go · Stop',head:'Walk away',body:'Pre-orders below 100 kg. Refund every deposit and walk away — your capital remains intact. That is the model working, not failing.',stamp:'STOP'},
+  mod:{cls:'v-mod',tag:'Conditional · Modify',head:'Re-work the offer',body:'100–249 kg. Adjust retail prices down by 15%, or pivot exclusively to the Sprouted Ragi infant-nutrition niche, then re-run the campaign.',stamp:'RE-WORK'},
+  go:{cls:'v-go',tag:'Go · Proceed',head:'Green-light the contract run',body:'Above 250 kg, verified with deposits — this is immediate working capital. Trigger the contract run and begin the 60-day stability clock.',stamp:'GO'}
+};
+function gauge(){ var v=+range.value; out.innerHTML=v+' <small>kg</small>';
+  var s = v>=250 ? STATES.go : v>=100 ? STATES.mod : STATES.stop;
+  if(card.dataset.state!==s.cls){ card.dataset.state=s.cls;
+    card.classList.remove('v-stop','v-mod','v-go'); card.classList.add(s.cls);
+    tag.textContent=s.tag; head.textContent=s.head; body.textContent=s.body; stamp.textContent=s.stamp;
+    stamp.classList.remove('punch'); void stamp.offsetWidth; stamp.classList.add('punch');
+  } }
+range.addEventListener('input',gauge); gauge();
+
+/* ---------- AED hedge calculator ---------- */
+var uR=document.getElementById('unitsRange'), pR=document.getElementById('priceRange'),
+    uO=document.getElementById('unitsOut'), pO=document.getElementById('priceOut'),
+    rA=document.getElementById('outRevAed'), rI=document.getElementById('outRevInr'), nI=document.getElementById('outNetInr');
+function fill(el){ var p=(el.value-el.min)/(el.max-el.min)*100; el.style.setProperty('--p',p+'%'); }
+function calc(){ var u=+uR.value, p=+pR.value, aed=u*p, inr=aed*22.70;
+  uO.textContent=u.toLocaleString('en-IN'); pO.textContent='AED '+p.toFixed(1);
+  rA.textContent='AED '+Math.round(aed).toLocaleString('en-IN');
+  rI.textContent='₹'+Math.round(inr).toLocaleString('en-IN');
+  nI.textContent='₹'+Math.round(inr*0.70).toLocaleString('en-IN');
+  fill(uR); fill(pR); }
+uR.addEventListener('input',calc); pR.addEventListener('input',calc); calc();
+
+/* ---------- dubai checklist ---------- */
+var dList=document.getElementById('dubaiList'), dCount=document.getElementById('dubaiCount');
+function dUp(){ dCount.textContent=dList.querySelectorAll('.done').length+' / 4'; }
+dList.querySelectorAll('.chk').forEach(function(li){
+  function tog(){ li.classList.toggle('done'); li.setAttribute('aria-checked', li.classList.contains('done')); dUp(); }
+  li.addEventListener('click',tog);
+  li.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tog(); } });
+}); dUp();
+
+/* ---------- capital gates ---------- */
+var gates=document.querySelectorAll('.gate'), gCount=document.getElementById('gateCount'), gFill=document.getElementById('gateBarFill');
+function gUp(){ var n=document.querySelectorAll('.gate.open').length;
+  gCount.textContent=n+' / 5 CLEARED'; gFill.style.width=(n/5*100)+'%'; }
+gates.forEach(function(g){ var b=g.querySelector('.btn');
+  b.addEventListener('click',function(){ var open=g.classList.toggle('open');
+    b.setAttribute('aria-pressed',open); b.textContent=open?'✓ Cleared':'🔒 Locked'; gUp(); }); });
+gUp();
+})();
+</script>
+</body>
+</html>
